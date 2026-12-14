@@ -39,7 +39,12 @@ def main() -> None:
     print(LINE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
-        write_line(os.path.join(output_dir, "output.txt"))
+        try:
+            write_line(os.path.join(output_dir, "output.txt"))
+        except OSError:
+            # The mirror is belt-and-braces only; /output/entry.txt
+            # and stdout above already carry the judged line.
+            pass
 
 
 if __name__ == "__main__":
